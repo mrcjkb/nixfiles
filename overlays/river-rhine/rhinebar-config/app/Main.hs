@@ -8,7 +8,7 @@ import Graphics.Rendering.Pango qualified as Pango
 import Rhinebar
   ( Config (..)
   , Heading (..)
-  , MainBar (..)
+  , Bar (..)
   , Screen (..)
   , Theme (..)
   , segment
@@ -31,9 +31,9 @@ config =
     , theme = barTheme
     }
 
-mainBar :: (Source :> es, IOE :> es) => MainBar es
+mainBar :: (Source :> es, IOE :> es) => Bar es
 mainBar =
-  MainBar
+  Bar
     { leading =
         [ segment "\62227" Info
         , segment "\59255" Accent

@@ -10,12 +10,13 @@ import KeyBindings qualified
 import River.Rhine.App qualified as App
 import River.Rhine.Appearance.Border (Border (..))
 import River.Rhine.Appearance.Colour qualified as Colour
-import River.Rhine.Config (Config (..), FloatRule (..), Screen (..))
+import River.Rhine.Config (Config (..), Screen (..))
 import River.Rhine.Help qualified as Help
 import River.Rhine.Layout qualified as Layout
 import River.Rhine.Layout.Transform qualified as Transform
 import River.Rhine.Libinput qualified as Libinput
 import River.Rhine.Policy qualified as Policy
+import River.Rhine.Policy.Float.Rule qualified as Float (Rule (..))
 import System.Posix.Process (executeFile)
 import System.Process (spawnCommand)
 import Prelude
@@ -43,7 +44,7 @@ config =
           , inactive = Colour.hex 0x202020
           }
     , bindings = KeyBindings.table
-    , floatingApps = [FloatRule "regisseur" $ Just pickerPlacement]
+    , floatingApps = [Float.Rule "regisseur" $ Just pickerPlacement]
     , ppLayout = ppLayoutOverride
     , helpViewer = Just $ Help.pipe "regisseur --mode help"
     , libinput =
