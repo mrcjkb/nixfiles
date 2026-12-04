@@ -108,6 +108,7 @@ in {
       };
       plugins = [
         "@dietrichgebert/ponytail"
+        "github:ayghri/i-have-adhd"
       ];
     };
     context = lib.concatStringsSep "\n\n" [
@@ -267,4 +268,5 @@ in {
     };
   };
   xdg.configFile."opencode/plugins/reviewers.js".source = ./reviewers.js;
+  xdg.configFile."opencode/.i-have-adhd-always".text = "";
 }
