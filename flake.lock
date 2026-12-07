@@ -1708,6 +1708,21 @@
         "type": "gitlab"
       }
     },
+    "grisaille-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796683224,
+        "narHash": "sha256-Z1DYb9cQ9/Cx/aWCfivOdgqKw1pQD6yZiE8nJXT2+ns=",
+        "rev": "2a33d619c5192f46385a24c7af8b8feb267ae11f",
+        "revCount": 21,
+        "type": "git",
+        "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
+      }
+    },
     "harpoon": {
       "flake": false,
       "locked": {
@@ -3272,6 +3287,7 @@
         "git-hooks": "git-hooks_2",
         "gitlinker": "gitlinker",
         "gitsigns": "gitsigns",
+        "grisaille-nvim": "grisaille-nvim",
         "harpoon": "harpoon",
         "haskell-tools": "haskell-tools",
         "home-manager": "home-manager",

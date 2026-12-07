@@ -20,6 +20,25 @@ keymap.set('n', ']b', vim.cmd.bnext, { silent = true, desc = 'next [b]uffer' })
 keymap.set('n', '[B', vim.cmd.bfirst, { silent = true, desc = 'first [B]uffer' })
 keymap.set('n', ']B', vim.cmd.blast, { silent = true, desc = 'last [B]uffer' })
 
+local function grisaille_navigate(plug)
+  return function()
+    local session = require('grisaille.ui.session')
+    local buf = api.nvim_get_current_buf()
+    local is_file = vim.bo[buf].buftype == '' and api.nvim_buf_get_name(buf) ~= ''
+    if not session.current() and is_file then
+      require('grisaille.ui').open()
+    end
+    api.nvim_feedkeys(vim.keycode(plug), 'm', false)
+  end
+end
+
+keymap.set('n', ']j', grisaille_navigate('<Plug>(GrisailleNextFile)'), {
+  desc = 'Grisaille: next changed file',
+})
+keymap.set('n', '[j', grisaille_navigate('<Plug>(GrisaillePrevFile)'), {
+  desc = 'Grisaille: previous changed file',
+})
+
 local function try_fallback_notify(opts)
   local success, _ = pcall(opts.try)
   if success then

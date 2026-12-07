@@ -119,6 +119,10 @@
       url = "github:mrcjkb/rustaceanvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    grisaille-nvim = {
+      url = "git+file:///home/mrcjk/git/mrcjkb/grisaille.nvim";
+      flake = false;
+    };
     lz-n = {
       url = "github:nvim-neorocks/lz.n";
       inputs.nixpkgs.follows = "nixpkgs";

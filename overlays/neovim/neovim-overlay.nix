@@ -284,6 +284,7 @@ with final.lib; let
       inputs.neotest-haskell.packages.${system}.default
       inputs.rustaceanvim.packages.${system}.default
       inputs.lz-n.packages.${system}.default
+      final.nvimPlugins.grisaille-nvim
     ];
 
   extraPackages = with final; [
@@ -304,6 +305,10 @@ with final.lib; let
       {
         name = "rustaceanvim";
         url = "git@github.com:mrcjkb/rustaceanvim.git";
+      }
+      {
+        name = "grisaille-nvim";
+        url = "git@tangled.org:mrcjkb.tngl.sh/grisaille.nvim";
       }
       {
         name = "lz.n";
