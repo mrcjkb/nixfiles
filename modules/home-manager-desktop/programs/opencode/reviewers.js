@@ -47,6 +47,7 @@ export default {
   async setup(ctx) {
     const dirty = new Set();
     const disabled = new Set();
+    const skipNext = new Set();
     const controller = new AbortController();
 
     await ctx.tool.hook("execute.after", (event) => {
@@ -75,12 +76,14 @@ export default {
 
     const review = async (sessionID) => {
       if (!dirty.delete(sessionID)) return;
+      if (skipNext.delete(sessionID)) return;
       if (disabled.has(sessionID)) return;
       const session = await ctx.session.get({ sessionID });
       if (session.parentID) return;
       if (session.location?.directory !== ctx.location?.directory) return;
       await ctx.session
         .synthetic({ sessionID, text: KICKOFF, description: "review request" })
+        .then(() => skipNext.add(sessionID))
         .catch((error) => console.error("[reviewers] " + String(error)));
     };
 

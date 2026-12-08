@@ -149,6 +149,13 @@ in {
         RULE: After review findings arrive, do NOT implement changes.
         Present the planned change and ask the user for confirmation.
         Wait for the answer before editing.
+
+        RULE: A review finding is actionable only if it points at current code and names
+        a failing behaviour, a concrete deletion with a named replacement, or an explicit
+        rule violation.
+        If it is stale or wrong, say so and do not edit.
+        At most two review rounds per change set unless a test is red.
+        Known debt goes in the reply, not into another round.
       ''
       (builtins.readFile ./HASKELL_RULES.md)
     ];
@@ -218,6 +225,7 @@ in {
         or unrelated files, and do not verify APIs the diff uses.
         Use at most 3 tool calls, then reply.
         At most 6 findings, one line each, in the skill's format. No prose.
+        Report only a concrete deletion or replacement; no speculation, no preference.
         If there is nothing to cut, reply "Lean already. Ship."
       '';
 
