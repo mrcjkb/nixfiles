@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+
 const MUTATORS = new Set([
   "edit",
   "write",
@@ -19,14 +21,46 @@ const REVIEWERS = [
 ];
 
 const PROMPT = "Review the current uncommitted changes. Run 'jj diff' or 'git diff'.";
-const EDIT_HINTS =
-  /\bs\.edit\s*\.|replace_content|replace_symbol_body|insert_after_symbol|insert_before_symbol|replace_in_files|rename_symbol|safe_delete_symbol/;
+const EDIT_HINTS = new RegExp(
+  [
+    "\\bs\\.edit\\s*\\.",
+    "replace_content",
+    "replace_symbol_body",
+    "insert_after_symbol",
+    "insert_before_symbol",
+    "replace_in_files",
+    "rename_symbol",
+    "safe_delete_symbol",
+  ].join("|"),
+);
+
 const isMutator = (tool, input) => {
   if (MUTATORS.has(tool)) return true;
   if ([...MUTATORS].some((name) => tool.endsWith("_" + name))) return true;
   if (tool.endsWith("serena_repl")) {
     const code = typeof input?.code === "string" ? input.code : "";
     return EDIT_HINTS.test(code);
+  }
+  return false;
+};
+
+const isPlan = (session) =>
+  typeof session.agent === "string" && session.agent.toLowerCase().includes("plan");
+
+const hasDiff = (directory) => {
+  if (!directory) return false;
+  for (const [command, args] of [
+    ["jj", ["diff", "--stat"]],
+    ["git", ["diff", "HEAD", "--stat"]],
+  ]) {
+    try {
+      const output = execFileSync(command, args, {
+        cwd: directory,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+      return output.trim().length > 0;
+    } catch {}
   }
   return false;
 };
@@ -75,12 +109,17 @@ export default {
     });
 
     const review = async (sessionID) => {
-      if (!dirty.delete(sessionID)) return;
-      if (skipNext.delete(sessionID)) return;
+      if (skipNext.delete(sessionID)) {
+        dirty.delete(sessionID);
+        return;
+      }
       if (disabled.has(sessionID)) return;
+      if (!dirty.delete(sessionID)) return;
       const session = await ctx.session.get({ sessionID });
       if (session.parentID) return;
+      if (isPlan(session)) return;
       if (session.location?.directory !== ctx.location?.directory) return;
+      if (!hasDiff(session.location?.directory)) return;
       await ctx.session
         .synthetic({ sessionID, text: KICKOFF, description: "review request" })
         .then(() => skipNext.add(sessionID))
@@ -103,4 +142,3 @@ export default {
     return () => controller.abort();
   },
 };
-

@@ -1,5 +1,6 @@
 is_shell() {
   [ -n "${OPENCODE:-}" ] && return 0
+  [ -n "${PI_SESSION_ID:-}" ] && return 0
 
   local parent_cmd=""
   if [ -f "/proc/$PPID/comm" ]; then
