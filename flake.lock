@@ -3259,11 +3259,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796823175,
-        "narHash": "sha256-X5jmxiYQgyqCpv2gRLWP0iXjwpMcn4uYwWrgVRCH3y0=",
+        "lastModified": 1796899091,
+        "narHash": "sha256-s19Uh0M6gduSp3mnzKV5M499VRBmzNVJxCC0Dl/6miw=",
         "ref": "refs/heads/main",
-        "rev": "ff0b08b68297c058415a90788c204c51e68ea371",
-        "revCount": 211,
+        "rev": "d7d2ffb53909fa178ee75e48dde891d800a2d6bf",
+        "revCount": 214,
         "type": "git",
         "url": "https://tangled.org/mrcjkb.tngl.sh/river-rhine"
       },
