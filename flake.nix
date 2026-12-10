@@ -254,10 +254,6 @@
       url = "github:ThePrimeagen/harpoon/harpoon2";
       flake = false;
     };
-    gitsigns = {
-      url = "github:lewis6991/gitsigns.nvim";
-      flake = false;
-    };
     nvim-bqf = {
       url = "github:kevinhwang91/nvim-bqf";
       flake = false;

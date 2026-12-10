@@ -251,7 +251,6 @@ with final.lib; let
       (opt telescope)
       lualine
       (opt harpoon)
-      gitsigns
       nvim-bqf
       quicker-nvim
       yanky

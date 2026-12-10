@@ -1673,22 +1673,6 @@
         "type": "github"
       }
     },
-    "gitsigns": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795623464,
-        "narHash": "sha256-tdGW+llx0ZpYWgf0wJANdT3qKeiCMWO03+REny67dKM=",
-        "owner": "lewis6991",
-        "repo": "gitsigns.nvim",
-        "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lewis6991",
-        "repo": "gitsigns.nvim",
-        "type": "github"
-      }
-    },
     "gnome-shell": {
       "flake": false,
       "locked": {
@@ -1711,10 +1695,10 @@
     "grisaille-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796833708,
-        "narHash": "sha256-lI2LWFIQc4BqPrThcQ2CJJ6W2dsxztFxPE5CmvQGFHo=",
-        "rev": "6673a21e9a174afc6cc9f68952d111e058267a2c",
-        "revCount": 28,
+        "lastModified": 1796908316,
+        "narHash": "sha256-rWE14wQEA3HvHmCzIp9eHICQBxxhYTVm07rafH0l/n8=",
+        "rev": "f0d4dc0a856bcdb87af4f83405b83f57cef84636",
+        "revCount": 40,
         "type": "git",
         "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
       },
@@ -3286,7 +3270,6 @@
         "gen-luarc": "gen-luarc",
         "git-hooks": "git-hooks_2",
         "gitlinker": "gitlinker",
-        "gitsigns": "gitsigns",
         "grisaille-nvim": "grisaille-nvim",
         "harpoon": "harpoon",
         "haskell-tools": "haskell-tools",
