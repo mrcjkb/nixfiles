@@ -1,4 +1,7 @@
-import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 const MUTATORS = new Set([
   "edit",
@@ -14,13 +17,6 @@ const MUTATORS = new Set([
   "serena_safe_delete_symbol",
 ]);
 
-const REVIEWERS = [
-  ["rules-reviewer", "rules review"],
-  ["ponytail-reviewer", "over-engineering review"],
-  ["srp-reviewer", "SRP review"],
-];
-
-const PROMPT = "Review the current uncommitted changes. Run 'jj diff' or 'git diff'.";
 const EDIT_HINTS = new RegExp(
   [
     "\\bs\\.edit\\s*\\.",
@@ -34,6 +30,10 @@ const EDIT_HINTS = new RegExp(
   ].join("|"),
 );
 
+const RULES_FILE = join(homedir(), ".config/opencode/AGENTS.md");
+const DEBOUNCE_MS = 1000;
+const DIFF_LIMIT = 24000;
+
 const isMutator = (tool, input) => {
   if (MUTATORS.has(tool)) return true;
   if ([...MUTATORS].some((name) => tool.endsWith("_" + name))) return true;
@@ -44,101 +44,155 @@ const isMutator = (tool, input) => {
   return false;
 };
 
-const isPlan = (session) =>
-  typeof session.agent === "string" && session.agent.toLowerCase().includes("plan");
+const clip = (text) => (text.length > DIFF_LIMIT ? text.slice(0, DIFF_LIMIT) : text);
 
-const hasDiff = (directory) => {
-  if (!directory) return false;
-  for (const [command, args] of [
-    ["jj", ["diff", "--stat"]],
-    ["git", ["diff", "HEAD", "--stat"]],
-  ]) {
-    try {
-      const output = execFileSync(command, args, {
-        cwd: directory,
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "ignore"],
-      });
-      return output.trim().length > 0;
-    } catch {}
-  }
-  return false;
-};
+const rulesPrompt = (rules) => `You are reviewing a diff against project rules.
+Report only violations of these rules, in current code, one line each:
+<file>:L<line>: <rule>: <violation>. <fix>.
+If none, reply "Rules OK." No prose, no style preferences.
 
-const reviewers = REVIEWERS.map(
-  ([agent, description]) => "- agent `" + agent + "`, description `" + description + "`",
-).join("\n");
+RULES:
+${rules}`;
 
-const KICKOFF = [
-  "The change is ready for review.",
-  "Call the `subagent` tool " + REVIEWERS.length + " times in ONE message (foreground):",
-  reviewers,
-  "Prompt each with: " + PROMPT,
-].join("\n");
+const ponytailPrompt = () => `You are reviewing a diff for over-engineering only.
+One line per finding: L<line>: <tag> <what>. <replacement>.
+Tags: delete, stdlib, native, yagni, shrink.
+End with: net: -<N> lines possible.
+If nothing to cut, reply "Lean already. Ship."
+No prose. At most 6 findings. Line numbers refer to the diff.`;
+
+const srpPrompt = () =>
+  `You are reviewing a diff for Single Responsibility Principle violations only.
+A function should do one thing; a unit should have one reason to change.
+One line per violation: <file>: <unit>: <concerns>. <split>.
+If none, reply "SRP OK." No prose.`;
+
+const PROMPTS = [rulesPrompt, ponytailPrompt, srpPrompt];
+const HEADER = "[automated review — not the user]\n";
 
 export default {
   id: "reviewers",
   async setup(ctx) {
-    const dirty = new Set();
-    const disabled = new Set();
-    const skipNext = new Set();
-    const controller = new AbortController();
+    const states = new Map();
+
+    const state = (sessionID) => {
+      let s = states.get(sessionID);
+      if (!s) {
+        s = { running: false, pending: false, hash: "", disabled: false, timer: undefined };
+        states.set(sessionID, s);
+      }
+      return s;
+    };
+
+    const diffText = async () => {
+      const files = await ctx.vcs.diff({
+        location: { directory: ctx.location.directory },
+        mode: "working",
+        context: 3,
+      });
+      return files.map((file) => file.patch ?? "").join("\n");
+    };
+
+    const schedule = (sessionID) => {
+      const s = state(sessionID);
+      if (s.disabled) return;
+      if (s.timer) clearTimeout(s.timer);
+      s.timer = setTimeout(() => {
+        s.timer = undefined;
+        void run(sessionID);
+      }, DEBOUNCE_MS);
+    };
+
+    const candidate = async (sessionID) => {
+      if (typeof ctx.vcs?.diff !== "function") return null;
+      const session = await ctx.session.get({ sessionID });
+      if (session.parentID) return null;
+      const agent = typeof session.agent === "string" ? session.agent.toLowerCase() : "";
+      if (agent.includes("plan")) return null;
+      if (session.location?.directory !== ctx.location?.directory) return null;
+      const text = await diffText();
+      if (!text.trim()) return null;
+      const hash = createHash("sha1").update(text).digest("hex");
+      if (hash === state(sessionID).hash) return null;
+      return { rules: readFileSync(RULES_FILE, "utf8"), diff: clip(text), hash };
+    };
+
+    const review = async (rules, diff) => {
+      const generate = ctx.experimental?.generate?.text;
+      if (typeof generate !== "function") return "";
+      const reports = await Promise.all(
+        PROMPTS.map((build) => generate({ prompt: build(rules) + "\n\nDIFF:\n" + diff })),
+      );
+      return reports
+        .map((report) => String(report?.text ?? "").trim())
+        .filter(Boolean)
+        .join("\n\n");
+    };
+
+    const run = async (sessionID) => {
+      const s = state(sessionID);
+      if (s.disabled) return;
+      if (s.running) {
+        s.pending = true;
+        return;
+      }
+      s.running = true;
+      try {
+        const found = await candidate(sessionID);
+        if (!found) return;
+        const body = await review(found.rules, found.diff);
+        if (s.pending) return;
+        if (!body) return;
+        await ctx.session.synthetic({
+          sessionID,
+          text: HEADER + body,
+          description: "review",
+          delivery: "steer",
+          resume: false,
+        });
+        s.hash = found.hash;
+      } catch (error) {
+        console.error("[reviewers] " + String(error));
+      } finally {
+        s.running = false;
+        if (s.pending) {
+          s.pending = false;
+          schedule(sessionID);
+        }
+      }
+    };
 
     await ctx.tool.hook("execute.after", (event) => {
-      if (isMutator(event.tool, event.input)) dirty.add(event.sessionID);
+      if (!isMutator(event.tool, event.input)) return;
+      schedule(event.sessionID);
     });
-
-    const say = (sessionID, text) =>
-      ctx.session
-        .synthetic({ sessionID, text, description: "reviewers", resume: false })
-        .catch((error) => console.error("[reviewers] " + String(error)));
 
     await ctx.command.transform((editor) => {
       editor.add({
         name: "reviewers",
-        description: "enable or disable reviewers for this session",
+        description: "enable or disable live reviewers for this session",
         async execute(input) {
+          const s = state(input.sessionID);
           const arg = input.prompt.text.trim().toLowerCase();
           const wanted = { on: true, off: false }[arg];
-          const next = wanted ?? disabled.has(input.sessionID);
-          if (next) disabled.delete(input.sessionID);
-          else disabled.add(input.sessionID);
-          await say(input.sessionID, "Reviewers " + (next ? "on" : "off") + " for this session.");
+          const next = wanted ?? s.disabled;
+          s.disabled = !next;
+          await ctx.session
+            .synthetic({
+              sessionID: input.sessionID,
+              text: "Live reviewers " + (next ? "on" : "off") + " for this session.",
+              description: "reviewers",
+              resume: false,
+            })
+            .catch((error) => console.error("[reviewers] " + String(error)));
         },
       });
     });
 
-    const review = async (sessionID) => {
-      if (skipNext.delete(sessionID)) {
-        dirty.delete(sessionID);
-        return;
+    return () => {
+      for (const s of states.values()) {
+        if (s.timer) clearTimeout(s.timer);
       }
-      if (disabled.has(sessionID)) return;
-      if (!dirty.delete(sessionID)) return;
-      const session = await ctx.session.get({ sessionID });
-      if (session.parentID) return;
-      if (isPlan(session)) return;
-      if (session.location?.directory !== ctx.location?.directory) return;
-      if (!hasDiff(session.location?.directory)) return;
-      await ctx.session
-        .synthetic({ sessionID, text: KICKOFF, description: "review request" })
-        .then(() => skipNext.add(sessionID))
-        .catch((error) => console.error("[reviewers] " + String(error)));
     };
-
-    void (async () => {
-      try {
-        for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
-          const type = event.type;
-          if (type !== "session.idle" && type !== "session.execution.succeeded") continue;
-          const sessionID = event.data?.sessionID ?? event.sessionID;
-          if (sessionID) await review(sessionID);
-        }
-      } catch (error) {
-        if (!controller.signal.aborted) console.error("[reviewers] " + String(error));
-      }
-    })();
-
-    return () => controller.abort();
   },
 };
