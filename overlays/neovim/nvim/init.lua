@@ -49,9 +49,6 @@ opt.cmdheight = 0
 
 opt.exrc = true
 
--- Keep cursor in the middle of the pane while scrolling
--- opt.scrolloff = 10000
-
 opt.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
 
 opt.completeopt = 'menu,menuone,noinsert,fuzzy,popup,noselect'

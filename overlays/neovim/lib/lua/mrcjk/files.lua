@@ -51,7 +51,7 @@ function files.treesitter_start(lang, bufnr)
   vim.treesitter.start(bufnr, lang)
 
   if vim.treesitter.query.get(lang, 'indents') then
-    vim.bo[bufnr].indentexpr = "v:lua.require('mrcjk.indentexpr').indentexpr()"
+    vim.bo[bufnr].indentexpr = require('mrcjk.indentexpr').indentexpr
   else
     vim.bo[bufnr].autoindent = true
     vim.bo[bufnr].smartindent = true

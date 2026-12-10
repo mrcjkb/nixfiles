@@ -98,19 +98,19 @@ keymap.set('n', ']L', vim.cmd.llast, { silent = true, desc = 'last [L]oclist ent
 local toIntegral = math.ceil
 keymap.set('n', '<leader>w+', function()
   local curWinWidth = api.nvim_win_get_width(0)
-  api.nvim_win_set_width(0, toIntegral(curWinWidth * 3 / 2))
+  api.nvim_win_resize(0, toIntegral(curWinWidth * 3 / 2), -1)
 end, { silent = true, desc = 'inc window [w]idth' })
 keymap.set('n', '<leader>w-', function()
   local curWinWidth = api.nvim_win_get_width(0)
-  api.nvim_win_set_width(0, toIntegral(curWinWidth * 2 / 3))
+  api.nvim_win_resize(0, toIntegral(curWinWidth * 2 / 3), -1)
 end, { silent = true, desc = 'dec window [w]idth' })
 keymap.set('n', '<leader>h+', function()
   local curWinHeight = api.nvim_win_get_height(0)
-  api.nvim_win_set_height(0, toIntegral(curWinHeight * 3 / 2))
+  api.nvim_win_resize(0, -1, toIntegral(curWinHeight * 3 / 2))
 end, { silent = true, desc = 'inc window [h]eight' })
 keymap.set('n', '<leader>h-', function()
   local curWinHeight = api.nvim_win_get_height(0)
-  api.nvim_win_set_height(0, toIntegral(curWinHeight * 2 / 3))
+  api.nvim_win_resize(0, -1, toIntegral(curWinHeight * 2 / 3))
 end, { silent = true, desc = 'dec window [h]eight' })
 
 -- Close floating windows
@@ -214,7 +214,7 @@ end
 keymap.set('n', '<space>dt', buf_toggle_diagnostics)
 
 local function toggle_spell_check()
-  ---@diagnostic disable-next-line: param-type-mismatch vim.opt.spell = not (vim.opt.spell:get())
+  vim.wo.spell = not vim.wo.spell
 end
 
 keymap.set('n', '<leader>S', toggle_spell_check, { noremap = true, silent = true, desc = 'toggle [S]pell' })

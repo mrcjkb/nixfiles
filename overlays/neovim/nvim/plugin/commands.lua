@@ -5,9 +5,6 @@ api.nvim_create_user_command('DeleteOtherBufs', '%bd|e#', {})
 api.nvim_create_user_command('Q', function()
   vim.cmd.bd('%')
 end, {})
-api.nvim_create_user_command('W', function()
-  vim.cmd.w()
-end, {})
 
 -- Pandoc shortcut
 api.nvim_create_user_command(

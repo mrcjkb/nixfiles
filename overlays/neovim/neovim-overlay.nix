@@ -177,7 +177,6 @@ with final.lib; let
     cpp
     css
     dhall
-    diff
     dockerfile
     editorconfig
     gitcommit
