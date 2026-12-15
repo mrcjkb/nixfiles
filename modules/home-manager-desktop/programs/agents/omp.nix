@@ -28,16 +28,6 @@
         name = "ponytail-reviewer";
         instructions = "@skills/ponytail-review/SKILL.md";
       }
-      {
-        name = "srp-reviewer";
-        instructions = ''
-          Focus: Single Responsibility Principle violations only. Flag a unit
-          (function, class, module) only when it has more than one reason to
-          change or two or more distinct concerns; name the distinct concerns
-          and the smallest split that separates them. If every unit has a single
-          concern, stay silent.
-        '';
-      }
     ];
   };
 
