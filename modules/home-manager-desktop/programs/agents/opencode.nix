@@ -1,4 +1,8 @@
-{pkgs, lib, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   rules = import ./rules.nix {inherit pkgs lib;};
 
   mkAgent = _: agent: ''

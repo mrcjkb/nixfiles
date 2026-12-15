@@ -1,4 +1,8 @@
-{pkgs, palette}: (pkgs.formats.json {}).generate "omp-stylix-theme.json" {
+{
+  pkgs,
+  palette,
+}:
+(pkgs.formats.json {}).generate "omp-stylix-theme.json" {
   name = "stylix";
   colors = {
     accent = palette.base0D;
