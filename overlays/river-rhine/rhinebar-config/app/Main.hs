@@ -5,18 +5,14 @@ import Data.Colour.SRGB (sRGB24)
 import Data.Default (def)
 import Effectful (IOE, (:>))
 import Graphics.Rendering.Pango qualified as Pango
-import Rhinebar
-  ( Config (..)
-  , Heading (..)
-  , Bar (..)
-  , Screen (..)
-  , Theme (..)
-  , segment
-  )
 import Rhinebar qualified
 import Rhinebar.Clock qualified as Clock
+import Rhinebar.Config (Config (..), Screen (..))
+import Rhinebar.Config.Bar (Bar (..))
+import Rhinebar.Heading (Heading (..))
 import Rhinebar.Segment (Role (..))
 import Rhinebar.Source (Source)
+import Rhinebar.Theme (Theme (..))
 import Rhinebar.Weather (Wttr (..))
 import Prelude
 
@@ -35,8 +31,8 @@ mainBar :: (Source :> es, IOE :> es) => Bar es
 mainBar =
   Bar
     { leading =
-        [ segment "\62227" Info
-        , segment "\59255" Accent
+        [ Rhinebar.segment "\62227" Info
+        , Rhinebar.segment "\59255" Accent
         ]
     , separator = " \57533 "
     , tabSeparator = " \57533 "

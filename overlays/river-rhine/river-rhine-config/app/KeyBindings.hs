@@ -6,7 +6,7 @@ import River.Rhine.Keybinding ((-->), (<+>))
 import River.Rhine.Keybinding qualified as Keybinding
 import River.Rhine.Keybinding.Binding (Binding, withDescription)
 import River.Rhine.Keybinding.Modifier (Modifier (..))
-import River.Rhine.Policy qualified as Policy
+import River.Rhine.Policy.Command qualified as Policy
 import River.Rhine.Wm.Command qualified as Wm (Command (..))
 import Prelude
 

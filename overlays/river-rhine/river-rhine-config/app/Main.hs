@@ -15,8 +15,8 @@ import River.Rhine.Help qualified as Help
 import River.Rhine.Layout qualified as Layout
 import River.Rhine.Layout.Transform qualified as Transform
 import River.Rhine.Libinput qualified as Libinput
-import River.Rhine.Policy qualified as Policy
 import River.Rhine.Policy.Float.Rule qualified as Float (Rule (..))
+import River.Rhine.Policy.Placement qualified as Policy
 import System.Posix.Process (executeFile)
 import System.Process (spawnCommand)
 import Prelude
