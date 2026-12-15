@@ -1316,11 +1316,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789039765,
-        "narHash": "sha256-XzoDVK/1hsI+VUf5tPyhhzfZKfXTzm4hCrrHwCLz9AI=",
+        "lastModified": 1791804790,
+        "narHash": "sha256-Bi4vIdDi1kp21EwXoYOQJQZFvETRhPBC2QIFdu8A5K8=",
         "owner": "haskell-wasm",
         "repo": "ghc-wasm-meta",
-        "rev": "358ea50b8496a69da6ce375c0c58bc049dbcb92d",
+        "rev": "8079eb96bbc63823d99ad8acaff0765532625474",
         "type": "github"
       },
       "original": {
@@ -1779,11 +1779,11 @@
         "typix": "typix"
       },
       "locked": {
-        "lastModified": 1794066238,
-        "narHash": "sha256-uNM0HFy51tuiguj0wdU/5QP4j0vKdyQ3E7F40W/OeHY=",
+        "lastModified": 1795197260,
+        "narHash": "sha256-4BEZQ/ydIZrOvKx1SgX5RKUjIfzBb4HOEYguqp7Pj4o=",
         "ref": "refs/heads/main",
-        "rev": "42ee8b7f4f6c4c7a20e782cdf99483482fe56b61",
-        "revCount": 198,
+        "rev": "543b45f524aa16d903f3a52d6cdf6ac6a79d2e36",
+        "revCount": 204,
         "type": "git",
         "url": "https://codeberg.org/ida-org/ida"
       },
@@ -2445,17 +2445,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1789585278,
-        "narHash": "sha256-V4yuwJqDxPJPcw8oDTUJ1dYHA57LztTTI7zrDtc5Trs=",
+        "lastModified": 1794231293,
+        "narHash": "sha256-gMXLS9u+37crCzqKevvfYJ1p04jU7QAhyMpenCa20Jo=",
         "owner": "Mic92",
         "repo": "nixos-shell",
-        "rev": "59c2a95cbcf1fa86de8fb5198ac949506a832878",
+        "rev": "cdbf0d94464a5323f375494afb420b94c1031f9d",
         "type": "github"
       },
       "original": {
         "owner": "Mic92",
+        "ref": "refs/pull/178/head",
         "repo": "nixos-shell",
-        "rev": "59c2a95cbcf1fa86de8fb5198ac949506a832878",
         "type": "github"
       }
     },
@@ -2761,11 +2761,11 @@
     },
     "nixpkgs_12": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1797189117,
+        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "github"
       },
       "original": {
@@ -3243,11 +3243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797346320,
-        "narHash": "sha256-4URdbmcGtgkdE/SnwgLozrU7v7pre4bj+VSs0WeXfMk=",
+        "lastModified": 1797365584,
+        "narHash": "sha256-1Cuh8EXoJBWldsAmQ/1Y7ohpiacpWC72/mecconugD8=",
         "ref": "refs/heads/main",
-        "rev": "c70eb47ad52bfdf881855bf86c4da21f9d7c8b65",
-        "revCount": 220,
+        "rev": "03d27378cfe20d4b3cb1f5182ec43b779bd34c8f",
+        "revCount": 221,
         "type": "git",
         "url": "https://tangled.org/mrcjkb.tngl.sh/river-rhine"
       },
@@ -3889,11 +3889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788791167,
-        "narHash": "sha256-lFEb4Fwz4PzY5NuExuKh4jgBjKhERQtwT8qFV1WKsx0=",
+        "lastModified": 1794064008,
+        "narHash": "sha256-y5wR8OjW6pCegtTWp2h9vshCYq/CuRXgLYjf4VCuZFs=",
         "owner": "loqusion",
         "repo": "typix",
-        "rev": "7f13e965b58324e3c58519a835157460e0627372",
+        "rev": "6dd1a3b3f09c4f01fa1419aa3d55826c9a2ce4b0",
         "type": "github"
       },
       "original": {
