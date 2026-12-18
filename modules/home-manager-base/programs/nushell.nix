@@ -106,28 +106,6 @@
               }
               algorithm: "fuzzy"
             }
-            keybindings: [
-              {
-                name: menu_accept
-                modifier: control
-                keycode: char_y
-                mode: [emacs, vi_normal, vi_insert]
-                event: { send: Enter }
-              }
-              {
-                name: completion_menu_open
-                modifier: control
-                keycode: char_n
-                mode: [emacs, vi_normal, vi_insert]
-                event: {
-                  until: [
-                          { send: menu name: completion_menu }
-                          { send: menunext }
-                          { edit: complete }
-                         ]
-                }
-              }
-            ]
             hooks: {
               pre_prompt: [{ ||
                 if (which direnv | is-empty) {
@@ -138,6 +116,30 @@
               }]
             }
           }
+
+          $env.config.keybindings = (config default).keybindings
+          $env.config.keybindings ++= [
+            {
+              name: menu_accept
+              modifier: control
+              keycode: char_y
+              mode: [emacs, vi_normal, vi_insert]
+              event: { send: Enter }
+            }
+            {
+              name: completion_menu_open
+              modifier: control
+              keycode: char_n
+              mode: [emacs, vi_normal, vi_insert]
+              event: {
+                until: [
+                        { send: menu name: completion_menu }
+                        { send: menunext }
+                        { edit: complete }
+                       ]
+              }
+            }
+          ]
 
           # FIXME: The skim plugin in nixpkgs is incompatible with the
           # nushell version in nixpkgs.
