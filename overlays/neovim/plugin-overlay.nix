@@ -47,7 +47,13 @@ in {
     treesitter-textobjects = mkNvimPlugin inputs.treesitter-textobjects "treesitter-textobjects";
     vim-matchup = mkNvimPlugin inputs.vim-matchup "vim-matchup";
     telescope = mkNvimPlugin inputs.telescope "telescope.nvim";
-    telescope_hoogle = mkNvimPlugin inputs.telescope_hoogle "telescope_hoogle";
+    telescope_hoogle =
+      (mkNvimPlugin inputs.telescope_hoogle "telescope_hoogle").overrideAttrs (attrs: {
+        postPatch = ''
+          substituteInPlace lua/telescope/_extensions/hoogle/live_hoogle_search.lua \
+            --replace-fail "vim.tbl_flatten " ""
+        '';
+      });
     telescope-smart-history = mkNvimPlugin inputs.telescope-smart-history "telescope-smart-history.nvim";
     telescope-zf-native = mkNvimPlugin inputs.telescope-zf-native "telescope-zf-native.nvim";
     lualine = mkNvimPlugin inputs.lualine "lualine";
