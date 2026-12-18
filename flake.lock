@@ -1695,10 +1695,10 @@
     "grisaille-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796908316,
-        "narHash": "sha256-rWE14wQEA3HvHmCzIp9eHICQBxxhYTVm07rafH0l/n8=",
-        "rev": "f0d4dc0a856bcdb87af4f83405b83f57cef84636",
-        "revCount": 40,
+        "lastModified": 1797588153,
+        "narHash": "sha256-aDapOe7cQhYw/HIlDm/nB255iE9MaTsFnudI6uwOu2A=",
+        "rev": "c930956b3dd6b181628a2c169ea5f3f4955d6b07",
+        "revCount": 44,
         "type": "git",
         "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
       },
