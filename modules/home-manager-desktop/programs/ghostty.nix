@@ -8,6 +8,7 @@
     clearDefaultKeybinds = true;
     settings = {
       clipboard-read = "allow";
+      clipboard-write = "deny";
       # Since nushell is not a POSIX shell, it cannot execute global shell rcfiles.
       # Workaround: launch via zsh.
       command = "zsh -l -c 'exec nu'";
