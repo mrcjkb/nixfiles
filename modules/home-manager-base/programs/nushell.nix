@@ -20,7 +20,7 @@
         */
         ''
           mkdir $"($nu.cache-dir)/zoxide"
-          zoxide init nushell
+          zoxide init nushell --no-cmd
             | str replace 'let-env ' "\$\$env." --all
             | str replace 'def-env' 'def --env' --all
             | save -f $"($nu.cache-dir)/zoxide/init.nu"
@@ -49,39 +49,47 @@
         */
         ''
           use ${nu-scripts}/themes/nu-themes/material-darker.nu
-          let zoxide_completer = {|spans|
-            $spans | skip 1 | zoxide query -l ...$in | lines | where {|x| $x != $env.PWD}
-          }
-          let fish_completer = {|spans|
-            fish --command $'complete "--do-complete=($spans | str join " ")"'
-            | $"value(char tab)description(char newline)" + $in
-            | from tsv --flexible --no-infer
-          }
-          let carapace_completer = {|spans: list<string>|
-            carapace $spans.0 nushell ...$spans
-            | from json
-            | if ($in | default [] | any {|| $in.display | str starts-with "ERR"}) { null } else { $in }
-          }
-          # This completer will use carapace by default
-          let external_completer = {|place|
-            let spans = if ($place | describe) =~ "record" { $place.command } else { $place }
-            let expanded_alias = scope aliases
-            | where name == $spans.0
-            | get -o 0.expansion
-            let spans = if $expanded_alias != null {
-              $spans
-              | skip 1
-              | prepend ($expanded_alias | split row ' ' | take 1)
-            } else {
-              $spans
+          let fish_completer = {|place|
+            let command = $place.command | str replace --all "'" "\\'" | str join " "
+            fish --command $"complete '--do-complete=($command)'"
+            | from tsv --flexible --noheaders --no-infer
+            | rename value description
+            | update value {|row|
+              let value = $row.value
+              let need_quote = ['\' ',' '[' ']' '(' ')' ' ' '\t' "'" '"' "`"] | any {$in in $value}
+              if ($need_quote and ($value | path exists)) {
+                let expanded_path = if ($value starts-with '~') {
+                  $value | path expand --no-symlink
+                } else {
+                  $value
+                }
+                $'"($expanded_path | str replace --all "\"" "\\\"")"'
+              } else {$value}
             }
-            match $spans.0 {
-              # carapace doesn't have completions for asdf
-              asdf => $fish_completer
-              # use zoxide completions for zoxide commands
-              __zoxide_z | __zoxide_zi => $zoxide_completer
+          }
+
+          let carapace_completer = {|place|
+            let result = try {
+              with-env { CARAPACE_SHELL: "nushell", CARAPACE_LENIENT: "1" } {
+                carapace $place.command.0 nushell ...$place.command | from json
+              }
+            } catch { null }
+            let kind = $result | describe
+            let is_sequence = ($kind | str starts-with "list") or ($kind | str starts-with "table")
+            if ($is_sequence and ($result | is-not-empty)) {
+              $result
+            } else {
+              null
+            }
+          }
+
+          let external_completer = {|place|
+            let command = ($place.command.0 | split row " ") | append ($place.command | skip 1)
+            let normalized = $place | upsert command $command
+            match $normalized.command.0 {
+              pre-commit => $fish_completer
               _ => $carapace_completer
-            } | do $in $spans
+            } | do $in $normalized
           }
           $env.config = {
             color_config: (material-darker)
@@ -117,6 +125,37 @@
             }
           }
 
+          $env.config.menus = ($env.config.menus | each {|m|
+            if $m.name == "completion_menu" {
+              $m
+              | upsert type {
+                layout: ide
+                min_completion_width: 0
+                max_completion_width: 50
+                max_completion_height: 10
+                padding: 0
+                border: true
+                cursor_offset: 0
+                description_mode: prefer_right
+                min_description_width: 15
+                max_description_width: 50
+                max_description_height: 10
+                description_offset: 1
+                correct_cursor_pos: false
+              }
+              | upsert style {
+                text: green
+                selected_text: { attr: r }
+                description_text: yellow
+                match_text: { attr: u }
+                selected_match_text: { attr: ur }
+              }
+            } else {
+              $m
+            }
+          })
+          $env.config.completions.persistent_menus = true
+
           $env.config.keybindings = (config default).keybindings
           $env.config.keybindings ++= [
             {
@@ -150,6 +189,7 @@
           source $"($nu.cache-dir)/atuin/init.nu"
           source $"($nu.cache-dir)/carapace/init.nu"
           source $"($nu.cache-dir)/jj/completions.nu"
+          source ${pkgs.fzf}/share/fzf/key-bindings.nu
           source ${nu-scripts}/sourced/filesystem/cdpath.nu
           source ${nu-scripts}/sourced/filesystem/up.nu
           # source ${nu-scripts}/sourced/api_wrappers/wolframalpha.nu
@@ -173,6 +213,21 @@
           # source ${nu-scripts}/custom-completions/ssh/ssh-completions.nu
           # source ${nu-scripts}/custom-completions/tar/tar-completions.nu
           # source ${nu-scripts}/custom-completions/typst/typst-completions.nu
+
+          def "nu-complete zoxide" [place: record] {
+            let args = $place.command | skip 1 | where {|a| not ($a | is-empty)}
+            zoxide query -l ...$args | lines | where {|d| $d != $env.PWD}
+          }
+
+          @complete "nu-complete zoxide"
+          def --env --wrapped z [...rest: string] {
+            __zoxide_z ...$rest
+          }
+
+          @complete "nu-complete zoxide"
+          def --env --wrapped zi [...rest: string] {
+            __zoxide_zi ...$rest
+          }
 
           alias :e = nvim
           alias :o = nvim -c :Oil
