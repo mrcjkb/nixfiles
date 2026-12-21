@@ -57,6 +57,7 @@ config =
         unless reloaded do
           void $ spawnCommand "nextcloud-wrapper"
           void $ spawnCommand "stylix-wallpaper"
+          void $ spawnCommand "gammastep-session"
     , layouts = defaultLayouts
     , outputLayouts =
         Map.fromList

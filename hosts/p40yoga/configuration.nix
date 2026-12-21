@@ -2,17 +2,12 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {defaultUser, ...}: {
+  programs.river-rhine.xkb = {
+    layout = "us,de";
+    options = "grp:alt_shift_toggle,caps:escape";
+  };
+
   services = {
-    xserver = {
-      # Configure keymap in X11
-      xkb = {
-        layout = "us,de";
-        variant = "altgr-intl";
-        options = "grp:alt_shift_toggle";
-      };
-    };
-    # Enable touchpad support (enabled default in most desktopManager).
-    libinput.enable = true;
     # Prevent overheating on intel CPUs
     thermald.enable = true;
     # save power on laptops

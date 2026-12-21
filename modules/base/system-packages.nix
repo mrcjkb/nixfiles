@@ -54,7 +54,6 @@
     sad # Space Age seD
     bat
     ueberzugpp
-    feh
     hyperfine # Alternative to time
     tealdeer # tldr implementation for simplified example based man pages
     openssl

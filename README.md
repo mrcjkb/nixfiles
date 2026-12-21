@@ -27,16 +27,6 @@ nix run .#nvim
 It is based on [kickstart-nix.nvim](https://github.com/nix-community/kickstart-nix.nvim),
 a Nix flake template for Neovim derivations.
 
-## XMonad / XMobar
-
-My XMonad config (Haskell: `xmonadrc` and `xmobar-app`) lives in
-[`overlays/xmonad`](./overlays/xmonad), with the NixOS session module in
-[`modules/xmonad`](./modules/xmonad). The status bar can be run with:
-
-```sh
-nix run .#xmobar-app
-```
-
 ## River-rhine / Rhinebar
 
 My River-rhine config (Haskell: `river-rhine-config` and `rhinebar-config`) lives in
@@ -48,5 +38,4 @@ window manager needs no runtime recompile step. They can be built with:
 nix build .#river-rhine-config .#rhinebar-config
 ```
 
-The display manager lists both `river-rhine` and `xmonad`. `river-rhine` is the default
-session.
+The display manager default session is `river-rhine`.

@@ -1,3 +1,0 @@
-{...}: {
-  programs.slock.enable = true;
-}

@@ -1,7 +1,6 @@
 # ISO installation medium configuration
 {
   pkgs,
-  lib,
   modulesPath,
   ...
 }: {
@@ -10,25 +9,11 @@
   ];
 
   system.nixos.variant_id = "installer";
-  isoImage.edition = "xmonad";
+  isoImage.edition = "river-rhine";
 
-  services = {
-    xserver = {
-      # Configure keymap in X11
-      xkb = {
-        layout = "us,de";
-        variant = "altgr-intl";
-        options = "grp:alt_shift_toggle";
-      };
-    };
-    # Enable touchpad support (enabled default in most desktopManager).
-    libinput.enable = true;
-    displayManager = {
-      autoLogin = {
-        enable = lib.mkDefault false;
-        user = "nixos";
-      };
-    };
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "nixos";
   };
   home-manager.users.nixos.home.stateVersion = "23.11";
 

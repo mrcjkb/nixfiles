@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{lib, ...}: {
   services = {
     # Enable CUPS to print documents.
     printing.enable = lib.mkDefault true;
@@ -25,15 +21,5 @@
     };
     blueman.enable = lib.mkDefault true;
     batteryNotifier.enable = lib.mkDefault true;
-  };
-
-  systemd.services.slock-sleep = {
-    enable = true;
-    description = "Lock X session using slock on sleep";
-    before = ["sleep.target"];
-    wantedBy = ["sleep.target"];
-    serviceConfig.PassEnvironment = "DISPLAY";
-    # preStart = "${pkgs.xorg.xset}/bin/xset dpms force suspend";
-    script = "${pkgs.slock}/bin/slock";
   };
 }

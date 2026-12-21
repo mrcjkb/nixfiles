@@ -6,20 +6,17 @@
       # pcmanfm # File browser like Nautilus, but with no Gnome dependencies
       yubioath-flutter # Yubico Authenticator Desktop app
       librsvg # Small SVG rendering library
-      simplescreenrecorder
+      wf-recorder # Screen recorder
       inkscape
       # shutter # Screenshots
       signal-cli
       signal-desktop
-      autorandr # Automatic XRandR configurations
-      arandr # A simple visual front end for XRandR
       libnotify
       pdftk # Command-line tool for working with PDFs
-      xclip
-      xcolor # Color picker
+      hyprpicker # Color picker
       # xsane # Sane frontend (advanced)
       keepassxc
-      redshift # Blue light filter
+      gammastep # Blue light filter
       imagemagick
       ghostscript
       # jmtpfs # MTP (Android phone) support - TODO: Find an alternative?
@@ -46,7 +43,6 @@
       ghostty
       pavucontrol # PulseAudio volume control UI
       brightnessctl # Brightness control CLI
-      flameshot # A command-line screen capture utility
       pamixer # PulseAudio volume mixer
       bat
       zulip
