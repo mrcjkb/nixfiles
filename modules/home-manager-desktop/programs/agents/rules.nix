@@ -12,6 +12,11 @@
   };
   qualified-import-post = "${mrcjk-dev}/posts/2026-10-06-design-for-qualified-import.markdown";
 
+  parse-dont-validate-post = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/lexi-lambda/lexi-lambda.github.io/source/blog/posts/2019-11-05-parse-don-t-validate.md";
+    hash = "sha256-iIEgfkVpet6lhVnLN81uej1BBpjYPqtnXieksc/DbP4=";
+  };
+
   agent-skills = pkgs.fetchFromGitHub {
     owner = "joshuadavidthomas";
     repo = "agent-skills";
@@ -36,6 +41,7 @@
       A test that only validates specification is USELESS.
       If you do need to test in IO, check if a lockstep test (e.g. using quickcheck-lockstep) is suitable.
     ''
+    ''RULE: When designing types, apply the "Parse, don't validate" principle: ${parse-dont-validate-post}''
     "RULE: Apply the Single Responsibility Principle:
       A function should do one thing, and a unit (function, class, module) should
       have exactly one reason to change. Two or more concerns in one unit is a
