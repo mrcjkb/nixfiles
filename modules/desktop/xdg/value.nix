@@ -20,11 +20,16 @@
     (builtins.readFile ./focus-browser.py);
 in {
   xdg.mime = {
-    defaultApplications = pkgs.lib.genAttrs mimes (_: handler);
+    defaultApplications =
+      pkgs.lib.genAttrs mimes (_: handler)
+      // {
+        "inode/directory" = "pcmanfm.desktop";
+      };
     addedAssociations =
       pkgs.lib.genAttrs mimes (_: "${handler};")
       // {
         "application/octet-stream" = "neovide.desktop;";
+        "inode/directory" = "pcmanfm.desktop;";
       };
   };
   environment.systemPackages = [
