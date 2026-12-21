@@ -6,7 +6,7 @@
       text = "manix \"\" | rg '^# ' | sed 's/^# \\(.*\\) (.*/\\1/;s/ (.*//;s/^# //' | fzf --preview=\"manix '{}'\" | xargs manix";
     };
   in [
-    (haskellPackages.hoogleWithPackages (_: []))
+    haskellPackages.hoogle
     nil
     git-credential-keepassxc
     difftastic
