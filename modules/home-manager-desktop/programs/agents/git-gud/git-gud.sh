@@ -1,7 +1,4 @@
 is_shell() {
-  [ -n "${OPENCODE:-}" ] && return 0
-  [ -n "${PI_SESSION_ID:-}" ] && return 0
-
   local parent_cmd=""
   if [ -f "/proc/$PPID/comm" ]; then
     read -r parent_cmd < "/proc/$PPID/comm" || true
@@ -10,8 +7,9 @@ is_shell() {
   fi
 
   case "${parent_cmd##*/}" in
-    *opencode*|zsh|bash|sh|fish|dash|ash|ksh|nu) return 0 ;;
-    *) return 1 ;;
+    jj) return 1 ;;
+    *opencode*|omp|zsh|bash|sh|fish|dash|ash|ksh) return 0 ;;
+    *) [ -n "${OPENCODE:-}${OMPCODE:-}" ] ;;
   esac
 }
 
@@ -19,7 +17,9 @@ if ! is_shell; then
   exec git "$@"
 fi
 
+# Check if inside a Jujutsu repo
 if jj root >/dev/null 2>&1; then
+  # Find subcommand, skipping global options
   subcmd=""
   skip_next=0
   for arg in "$@"; do
