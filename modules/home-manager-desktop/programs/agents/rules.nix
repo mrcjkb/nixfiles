@@ -25,6 +25,8 @@
       Code should be self-explanatory, but not overly verbose.
       Doc comments (e.g. haddock, rustdoc) are okay for public API, but should be kept concise, using the [diataxis REFERENCE format](https://diataxis.fr/reference/).
     ''
+    "RULE: NEVER push to a remote repository on my behalf."
+    "RULE: NEVER `git commit` or `jj describe` without me asking you."
     "RULE: Search for dependencies ONLY in the nix store if the project is built with nix."
     ''
       RULE: Prefer pure tests over effectful/IO tests.
