@@ -5,13 +5,13 @@ import Data.Colour.SRGB (sRGB24)
 import Data.Default (def)
 import Effectful (IOE, (:>))
 import Graphics.Rendering.Pango qualified as Pango
-import Rhinebar qualified
 import Rhinebar
   ( Config (..)
   , Source
   , Theme (..)
   , segment
   )
+import Rhinebar qualified
 import Rhinebar.Clock qualified as Clock
 import Rhinebar.Config (Bar (..), Screen (..))
 import Rhinebar.Heading (Heading (..))
@@ -48,7 +48,8 @@ mainBar =
         , Clock.volume
         , Clock.memory
         , Clock.network
-        , Clock.weather $ Wttr "zurich"
+        , Clock.locatedWeather $ Wttr "zurich"
+        , Clock.notification
         ]
     }
 

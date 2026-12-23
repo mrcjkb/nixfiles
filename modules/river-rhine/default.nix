@@ -126,6 +126,10 @@
           haskellPackages = pkgs.river-rhine-haskellPackages;
           users = [defaultUser];
         };
+        crieur = {
+          enable = true;
+          haskellPackages = pkgs.river-rhine-haskellPackages;
+        };
         displayManager.defaultSession = "river-rhine";
       };
     };

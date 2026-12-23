@@ -44,7 +44,10 @@ config =
           , inactive = Colour.hex 0x202020
           }
     , bindings = KeyBindings.table
-    , floatingApps = [Float.Rule "regisseur" $ Just pickerPlacement]
+    , floatingApps =
+        [ Float.Rule "regisseur" $ Just pickerPlacement
+        , Float.Rule "crieur" $ Just centerPlacement
+        ]
     , ppLayout = ppLayoutOverride
     , helpViewer = Just $ Help.pipe "regisseur --mode help"
     , libinput =
@@ -72,6 +75,14 @@ config =
         , Policy.heightFraction = 4 / 5
         , Policy.rightInset = 20
         , Policy.bottomInset = 50
+        }
+
+    centerPlacement =
+      Policy.Placement
+        { widthFraction = 1 / 3
+        , heightFraction = 4 / 5
+        , rightInset = 20
+        , bottomInset = 20
         }
 
     threeColMid = Layout.threeColMid 1 (3 / 100) (3 / 7)

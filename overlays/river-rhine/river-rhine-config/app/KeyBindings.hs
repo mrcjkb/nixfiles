@@ -36,6 +36,8 @@ table config = Config.defaultBindings config <> custom
           Super <+> Alt <+> Keybinding.kH --> [Wm.Spawn "regisseur --mode search --engine hoogle.ners"]
       , withDescription "Search Hoogle (IDA)" $
           Super <+> Alt <+> Keybinding.kI --> [Wm.Spawn "regisseur --mode search --engine hoogle.ida"]
+      , withDescription "Toggle the notification center" $
+          Super <+> Alt <+> Keybinding.kN --> [Wm.Spawn "crieur toggle"]
       , withDescription "Toggle fullscreen" $
           Super <+> Keybinding.kF --> [Wm.Apply Policy.ToggleFullscreen]
       , withDescription "Sink the window" $
