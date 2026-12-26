@@ -1,3 +1,3 @@
 {...}: {
-  services.displayManager.ly.enable = true;
+  services.displayManager.janus.enable = true;
 }
