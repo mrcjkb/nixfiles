@@ -6,7 +6,7 @@
   environment = {
     sessionVariables = {
       EDITOR = lib.mkDefault "nvim";
-      BROWSER = lib.mkDefault "zen";
+      BROWSER = lib.mkDefault "focus-browser";
       TZ = lib.mkDefault "Europe/Berlin";
       # BAT_THEME = lib.mkDefault "Material-darker";
 
