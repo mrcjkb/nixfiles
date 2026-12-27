@@ -56,13 +56,14 @@
 
   mcpServers = lib.filterAttrs (name: _: name != "serena") config.programs.mcp.servers;
   mcpFile = (pkgs.formats.json {}).generate "omp-mcp.json" {
-    mcpServers = lib.mapAttrs (_: server:
-      lib.hm.mcp.transformMcpServer {
-        inherit server;
-        extraTransforms = [lib.hm.mcp.addType];
-        exclude = ["serverUrl"];
-      })
-    mcpServers;
+    mcpServers =
+      lib.mapAttrs (_: server:
+        lib.hm.mcp.transformMcpServer {
+          inherit server;
+          extraTransforms = [lib.hm.mcp.addType];
+          exclude = ["serverUrl"];
+        })
+      mcpServers;
   };
 
   themeFile = import ./stylix-theme.nix {

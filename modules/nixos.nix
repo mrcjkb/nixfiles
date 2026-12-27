@@ -39,19 +39,20 @@ in {
     default = {};
   };
 
-  config.flake.nixosConfigurations = lib.mapAttrs (_: cfg:
-    inputs.nixpkgs.lib.nixosSystem {
-      system = cfg.system;
-      specialArgs = {
-        inherit inputs;
-        defaultUser = cfg.user;
-        inherit (cfg) userEmail;
-        inherit (inputs) nu-scripts;
-      };
-      modules =
-        [inputs.home-manager.nixosModules.default]
-        ++ map (name: config.nixos.modules.${name}) cfg.profiles
-        ++ cfg.extraModules;
-    })
-  config.nixos.configurations;
+  config.flake.nixosConfigurations =
+    lib.mapAttrs (_: cfg:
+      inputs.nixpkgs.lib.nixosSystem {
+        system = cfg.system;
+        specialArgs = {
+          inherit inputs;
+          defaultUser = cfg.user;
+          inherit (cfg) userEmail;
+          inherit (inputs) nu-scripts;
+        };
+        modules =
+          [inputs.home-manager.nixosModules.default]
+          ++ map (name: config.nixos.modules.${name}) cfg.profiles
+          ++ cfg.extraModules;
+      })
+    config.nixos.configurations;
 }

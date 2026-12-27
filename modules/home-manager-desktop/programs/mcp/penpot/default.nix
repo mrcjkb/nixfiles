@@ -1,4 +1,8 @@
-{pkgs, lib, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   penpot-mcp = pkgs.callPackage ./package.nix {};
 in {
   home.packages = [penpot-mcp];

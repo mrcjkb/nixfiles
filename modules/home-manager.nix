@@ -42,17 +42,18 @@ in {
     };
   };
 
-  config.flake.homeConfigurations = lib.mapAttrs (_: cfg:
-    withSystem cfg.system ({pkgs, ...}:
-      inputs.home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = {
-          inherit (cfg) user userEmail;
-          inherit (inputs) nu-scripts;
-        };
-        modules =
-          map (name: config.homeManager.modules.${name}) cfg.modules
-          ++ cfg.extraModules;
-      }))
-  config.homeManager.configurations;
+  config.flake.homeConfigurations =
+    lib.mapAttrs (_: cfg:
+      withSystem cfg.system ({pkgs, ...}:
+        inputs.home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          extraSpecialArgs = {
+            inherit (cfg) user userEmail;
+            inherit (inputs) nu-scripts;
+          };
+          modules =
+            map (name: config.homeManager.modules.${name}) cfg.modules
+            ++ cfg.extraModules;
+        }))
+    config.homeManager.configurations;
 }

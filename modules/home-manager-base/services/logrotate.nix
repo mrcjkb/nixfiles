@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }: let
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}: let
   configFile = "${config.xdg.configHome}/logrotate/user-logs.conf";
   stateDir = "${config.xdg.stateHome}/logrotate";
   logFiles = [

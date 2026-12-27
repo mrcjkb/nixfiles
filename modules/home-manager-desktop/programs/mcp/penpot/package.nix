@@ -1,14 +1,14 @@
-{ lib
-, stdenvNoCC
-, fetchFromGitHub
-, fetchPnpmDeps
-, pnpmConfigHook
-, pnpm_12
-, nodejs
-, makeWrapper
-, ...
+{
+  lib,
+  stdenvNoCC,
+  fetchFromGitHub,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  pnpm_12,
+  nodejs,
+  makeWrapper,
+  ...
 }:
-
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "penpot-mcp";
   version = "2.20.0";
@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-+zWM6cyuSXVzNHb/ITP+VJHuEBSAwBQO+1GukN9a6Ro=";
   };
 
-  outputs = [ "out" "plugin" ];
+  outputs = ["out" "plugin"];
 
   buildPhase = ''
     runHook preBuild
@@ -86,7 +86,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Official Penpot MCP server, exposing Penpot design-file operations to LLMs, and the web server providing its Penpot plugin";
     homepage = "https://github.com/penpot/penpot/tree/${finalAttrs.version}/mcp";
     license = lib.licenses.mpl20;
-    maintainers = with lib.maintainers; [ ners ];
+    maintainers = with lib.maintainers; [ners];
     mainProgram = "penpot-mcp";
     platforms = lib.platforms.all;
   };

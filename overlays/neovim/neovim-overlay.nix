@@ -1,5 +1,6 @@
 {inputs}: final: prev:
-with final.lib; let
+with final.lib;
+let
   system = final.stdenv.hostPlatform.system;
   mkNeovim = {
     appName ? null,
@@ -28,14 +29,15 @@ with final.lib; let
         vscode-json-languageserver
       ]);
 
-    normalizedPlugins = map (x:
-      defaultPlugin
-      // (
-        if x ? plugin
-        then x
-        else {plugin = x;}
-      ))
-    plugins;
+    normalizedPlugins =
+      map (x:
+        defaultPlugin
+        // (
+          if x ? plugin
+          then x
+          else {plugin = x;}
+        ))
+      plugins;
 
     nvimConfig = final.stdenv.mkDerivation {
       name = "nvim-config";
