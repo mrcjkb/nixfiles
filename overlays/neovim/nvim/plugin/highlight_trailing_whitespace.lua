@@ -33,7 +33,7 @@ local function should_highlight_trailing_whitespace()
   return not vim.bo.readonly
 end
 
-api.nvim_create_autocmd({ 'InsertLeave' }, {
+api.nvim_create_autocmd({ 'BufEnter', 'InsertLeave', 'TermOpen' }, {
   group = api.nvim_create_augroup('HighlightTrailingWhiteSpace', {}),
   callback = function()
     local extra_whitespace_hi = 'DiffDelete'
