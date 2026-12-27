@@ -1781,15 +1781,13 @@
       "locked": {
         "lastModified": 1795197260,
         "narHash": "sha256-4BEZQ/ydIZrOvKx1SgX5RKUjIfzBb4HOEYguqp7Pj4o=",
-        "ref": "refs/heads/main",
         "rev": "543b45f524aa16d903f3a52d6cdf6ac6a79d2e36",
-        "revCount": 204,
-        "type": "git",
-        "url": "https://codeberg.org/ida-org/ida"
+        "type": "tarball",
+        "url": "https://codeberg.org/api/v1/repos/ida-org/IDA/archive/543b45f524aa16d903f3a52d6cdf6ac6a79d2e36.tar.gz"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/ida-org/ida"
+        "type": "tarball",
+        "url": "https://codeberg.org/ida-org/ida/archive/main.tar.gz"
       }
     },
     "illuminate": {
@@ -3243,11 +3241,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798316200,
-        "narHash": "sha256-OdxuUD3p4dtRxxTaFDi1VfihQZ0AA3LqWkPjNDnqw2U=",
+        "lastModified": 1798393691,
+        "narHash": "sha256-COHY27hglS3+f5ncL1nuZjCBsGr2DazmvReU3vJqfX4=",
         "ref": "refs/heads/main",
-        "rev": "e01c176441ed3b26b908ac94e8967c1e774f1a5c",
-        "revCount": 246,
+        "rev": "c4e42c8d42bb02e0abdc8ddcfbbb6701dec99ddb",
+        "revCount": 255,
         "type": "git",
         "url": "https://tangled.org/mrcjkb.tngl.sh/river-rhine"
       },
