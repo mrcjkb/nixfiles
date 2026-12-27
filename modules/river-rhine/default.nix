@@ -60,18 +60,18 @@
 
     config = {
       environment.systemPackages = [
+        pkgs.river-rhine-haskellPackages.river-rhine
         (pkgs.writeShellApplication {
           name = "river-rhine-reload";
           runtimeInputs = [
             pkgs.procps
-            pkgs.socat
             pkgs.util-linux
             config.programs.rhinebar.package
+            pkgs.river-rhine-haskellPackages.river-rhine
           ];
           text = ''
-            socket="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/river-rhine/control.sock"
             if [ "''${1:-}" != "--bar" ]; then
-              printf 'reload\n' | socat - UNIX-CONNECT:"$socket"
+              rhinectl reload || true
             fi
             pkill -x rhinebar-config || true
             setsid rhinebar-config >/tmp/rhinebar.log 2>&1 </dev/null &
