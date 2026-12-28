@@ -51,6 +51,11 @@ in {
           output "eDP-1" mode "2560x1600" position 0,2160
       }
 
+      profile docked-philips {
+          output "Philips Consumer Electronics Company PHL34E1C5600 *" mode preferred position 0,0
+          output "eDP-1" mode "2560x1600" position 440,1440
+      }
+
       profile docked-other {
           output "eDP-1" mode "2560x1600" position 0,2160
           output "*" mode preferred position 0,0
