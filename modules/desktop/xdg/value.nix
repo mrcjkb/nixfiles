@@ -1,5 +1,4 @@
 {pkgs, ...}: let
-  mimes = import ../../../lib/xdg-mimes.nix;
   focusBrowser = pkgs.writeShellApplication {
     name = "focus-browser";
     runtimeInputs = [
@@ -14,11 +13,5 @@
 in {
   environment.systemPackages = [
     focusBrowser
-    (pkgs.makeDesktopItem {
-      name = "focus-browser";
-      desktopName = "Focus Browser";
-      exec = "${focusBrowser}/bin/focus-browser %U";
-      mimeTypes = mimes;
-    })
   ];
 }
