@@ -120,7 +120,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     grisaille-nvim = {
-      url = "git+file:///home/mrcjk/git/mrcjkb/grisaille.nvim";
+      url = "git+https://tangled.org/mrcjkb.tngl.sh/grisaille.nvim";
       flake = false;
     };
     lz-n = {

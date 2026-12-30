@@ -1695,16 +1695,17 @@
     "grisaille-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797588153,
-        "narHash": "sha256-aDapOe7cQhYw/HIlDm/nB255iE9MaTsFnudI6uwOu2A=",
-        "rev": "c930956b3dd6b181628a2c169ea5f3f4955d6b07",
-        "revCount": 44,
+        "lastModified": 1797713415,
+        "narHash": "sha256-nC8vhvToKVH+gb89LeSNAzWeC+F+rxTvWKmo/cgGKRw=",
+        "ref": "refs/heads/main",
+        "rev": "2f5e10c5595aa491a2b9d85d544d9b364c1f44fa",
+        "revCount": 50,
         "type": "git",
-        "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
+        "url": "https://tangled.org/mrcjkb.tngl.sh/grisaille.nvim"
       },
       "original": {
         "type": "git",
-        "url": "file:///home/mrcjk/git/mrcjkb/grisaille.nvim"
+        "url": "https://tangled.org/mrcjkb.tngl.sh/grisaille.nvim"
       }
     },
     "harpoon": {
